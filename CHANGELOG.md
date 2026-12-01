@@ -1,3 +1,10 @@
+## [6.4.53](https://github.com/adobe/htlengine/compare/v6.4.52...v6.4.53) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency dompurify to v3.4.18 ([#622](https://github.com/adobe/htlengine/issues/622)) ([a97e243](https://github.com/adobe/htlengine/commit/a97e24326f81e2cf323224a651c7f6f9184a5608))
+
 ## [6.4.52](https://github.com/adobe/htlengine/compare/v6.4.51...v6.4.52) (2026-11-19)
 
 
