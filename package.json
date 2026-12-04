@@ -23,7 +23,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "dompurify": "3.4.18",
+    "dompurify": "3.5.0",
     "fs-extra": "11.4.1",
     "he": "2.0.0",
     "jsdom": "30.1.3",
