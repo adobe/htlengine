@@ -51,6 +51,23 @@ const js = await compiler.compileToString(code);
 // the result can be saved as a file or eval'd
 ```
 
+### TypeScript
+
+The package includes declarations for its CommonJS entry point. No separate
+`@types` package is needed.
+
+```typescript
+import engine = require('@adobe/htlengine');
+
+async function greet(name: string): Promise<string> {
+  const render = await new engine.Compiler().compileToFunction('<p>${global.name}</p>');
+  return render(new engine.Runtime().setGlobal({ name }));
+}
+```
+
+With `new engine.Compiler().includeRuntime(true)`, the compiled module instead
+provides `main({ name })` and creates its own runtime.
+
 ## examples
 
 - see [HAST Example](./examples/hast/index.js) that uses a [hast](https://github.com/syntax-tree/hast) tree as resource document.

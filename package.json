@@ -3,6 +3,7 @@
   "version": "6.4.55",
   "description": "Javascript Based HTL (Sightly) parser",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -18,7 +19,7 @@
     "semantic-release": "semantic-release",
     "semantic-release-dry": "semantic-release --dry-run --branches $CI_BRANCH",
     "start": "node src/run.js",
-    "test": "c8 mocha",
+    "test": "c8 mocha && tsc -p test/types",
     "lint": "eslint .",
     "prepare": "husky"
   },
@@ -53,7 +54,8 @@
     "rehype-stringify": "8.0.0",
     "remark-parse": "9.0.0",
     "remark-rehype": "8.1.0",
-    "semantic-release": "25.0.9"
+    "semantic-release": "25.0.9",
+    "typescript": "5.9.3"
   },
   "lint-staged": {
     "*.js": "eslint"

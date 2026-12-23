@@ -31,21 +31,21 @@ export interface DOMFactory {
    * @param {*} node Current node
    * @param {string} text Doctype text
    */
-  doctype(node: any, text: string);
+  doctype(node: any, text: string): void;
 
   /**
    * Adds a text node to the current node
    * @param {*} node Current node
    * @param {string} text The text
    */
-  text(node: any, text: string);
+  text(node: any, text: string): void;
 
   /**
    * Adds a comment node to the current node
    * @param {*} node Current node
    * @param {string} text The text
    */
-  rem(node: any, text: string);
+  rem(node: any, text: string): void;
 
   /**
    * Appends the give {@code value} to the given node.
@@ -69,7 +69,7 @@ export interface DOMFactory {
    * @param {string} value Value of the attribute
    * @param {string} [context] optional attribute context
    */
-  attr(node: any, name: string, value: string, context?: string);
+  attr(node: any, name: string, value: string, context?: string): void;
 
   /**
    * Adds the `node` as child of the `parent` node.
