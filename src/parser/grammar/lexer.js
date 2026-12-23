@@ -12,15 +12,19 @@
 /* eslint-disable no-template-curly-in-string,no-control-regex */
 const moo = require('moo');
 
-function parseDString(str) {
-  return JSON.parse(`{"s":${str}}`).s;
-}
-
-function parseSString(str) {
-  const sb = str.substring(1, str.length - 1)
-    .replace(/[^\\]"/g, '\\"')
-    .replace('\\\'', '\'');
-  return JSON.parse(`{"s":"${sb}"}`).s;
+function parseString(str) {
+  // Consume escaped backslashes in the same pass so \\u{...} stays literal.
+  const body = str.slice(1, -1).replace(/\\u\{([a-fA-F0-9]+)\}|\\.|"/g, (token, hex) => {
+    if (hex) {
+      const char = String.fromCodePoint(Number.parseInt(hex, 16));
+      return JSON.stringify(char).slice(1, -1);
+    }
+    if (token === '\\\'') {
+      return '\'';
+    }
+    return token === '"' ? '\\"' : token;
+  });
+  return JSON.parse(`"${body}"`);
 }
 
 const lexer = moo.states({
@@ -72,12 +76,12 @@ const lexer = moo.states({
     WS: { match: /\s+/, lineBreaks: true },
 
     S_STRING: {
-      match: /'(?:\\u[a-fA-F0-9]{4}|\\["'\\btnfr]|[^'\n\\])*'/,
-      value: parseSString,
+      match: /'(?:\\u(?:[a-fA-F0-9]{4}|\{[a-fA-F0-9]+\})|\\["'\\btnfr]|[^'\n\\])*'/,
+      value: parseString,
     },
     D_STRING: {
-      match: /"(?:\\u[a-fA-F0-9]{4,6}|\\["'\\btnfr]|[^"\n\\])*"/,
-      value: parseDString,
+      match: /"(?:\\u(?:[a-fA-F0-9]{4}|\{[a-fA-F0-9]+\})|\\["'\\btnfr]|[^"\n\\])*"/,
+      value: parseString,
     },
   },
 });

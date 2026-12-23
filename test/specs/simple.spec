@@ -158,6 +158,12 @@ foo,
 ===
 <div>\"'</div>
 #
+### braced Unicode string constant
+#
+<div>${'\\\"\'\u{1f600}'}</div>
+===
+<div>\"'😀</div>
+#
 ### relational string
 #
 ${'a' in 'abc'}

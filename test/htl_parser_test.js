@@ -39,6 +39,11 @@ const TESTS = {
     { s: '${\'string\'}' },
     { s: '${"string"}', r: '${\'string\'}' },
     { s: '${[1, -2, 3, 4.1, -5.3, true, \'string\']}' },
+    { s: '${"\\u{1F600}"}', r: '${\'😀\'}' },
+    { s: '${\'\\u0041\\u{42}\\u{43}\'}', r: '${\'ABC\'}' },
+    { s: '${"\\\\u{41}"}', r: '${\'\\u{41}\'}' },
+    { s: '${"\\u{22}\\u{5c}"}', r: '${\'"\\\'}' },
+    { s: '${\'say "\\u{1f600}"\'}', r: '${\'say "😀"\'}' },
   ],
   'Logic Operators': [
     { s: '${varOne && !(varTwo || varThree)}' },
@@ -93,6 +98,8 @@ const TESTS = {
     { s: 'Hello ${myVar <!--/* @ a = 1 */--> }', r: 'Hello ${myVar}' },
   ],
   Failures: [
+    { s: '${"\\u{110000}"}' },
+    { s: '${"\\u{}"}' },
     { s: '${ myVar yourVar }' },
     { s: 'Hello ${ myVar ' },
     { s: '<div class="${myVar"></div>', r: 'Hello ${myVar}' },
