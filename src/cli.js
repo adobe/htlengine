@@ -45,6 +45,6 @@ const engine = require('./main');
 
   engine(resource, template).then((ret) => {
     // eslint-disable-next-line no-console
-    console.log(ret.body);
+    console.log(ret);
   });
 })();
