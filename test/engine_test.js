@@ -14,6 +14,7 @@
 
 // built-in modules
 const assert = require('assert');
+const { execFileSync } = require('child_process');
 const path = require('path');
 // declared dependencies
 const fse = require('fs-extra');
@@ -47,6 +48,13 @@ const GLOBALS = {
 };
 
 describe('Engine test', async () => {
+  it('prints the rendered HTML when invoked from the CLI', async () => {
+    const cli = path.resolve(__dirname, '../src/cli.js');
+    const expected = await fse.readFile(EXPECTED_SIMPLE_2, 'utf-8');
+    const output = execFileSync(process.execPath, [cli, TEMPLATE_SIMPLE_2], { encoding: 'utf-8' });
+    assert.strictEqual(output, `${expected}\n`);
+  });
+
   it('Simple htl can be executed', async () => {
     const template = await fse.readFile(TEMPLATE_SIMPLE_2, 'utf-8');
     const expected = await fse.readFile(EXPECTED_SIMPLE_2, 'utf-8');
